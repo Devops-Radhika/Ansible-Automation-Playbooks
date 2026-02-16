@@ -1,0 +1,24 @@
+---
+- name: Install and Start Nginx Web Server
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: latest
+
+    - name: Start and Enable Nginx Service
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy Custom Index Page
+      copy:
+        content: "<h1>Welcome to Radhika's Automated Server</h1>"
+        dest: /var/www/html/index.html
